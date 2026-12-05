@@ -1,0 +1,8 @@
+feature,label,mean,std
+hour,Hour of day,0.0576,0.0045
+wind_speed_10m,Wind speed,0.0483,0.0121
+temperature_2m,Temperature,0.0107,0.0079
+month,Month,0.0105,0.0071
+relative_humidity_2m,Humidity,0.0078,0.0087
+precipitation,Rain,0.0022,0.0027
+surface_pressure,Pressure,-0.0042,0.0059

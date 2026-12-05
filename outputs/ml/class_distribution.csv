@@ -1,0 +1,5 @@
+class,pm25_range,train,test,train_pct,test_pct
+Good/Moderate,below 35.5,1648,211,23.6,12.0
+Sensitive groups,35.5 to 55.4,1717,495,24.6,28.3
+Unhealthy,55.5 to 125.4,2462,968,35.3,55.3
+Very unhealthy+,125.5 and above,1157,78,16.6,4.5

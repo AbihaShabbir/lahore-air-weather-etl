@@ -1,0 +1,35 @@
+{
+  "model": "Gradient boosting",
+  "best_params": {
+    "min_samples_leaf": 100,
+    "max_leaf_nodes": 31,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "l2_regularization": 0.0
+  },
+  "classes": [
+    "Good/Moderate",
+    "Sensitive groups",
+    "Unhealthy",
+    "Very unhealthy+"
+  ],
+  "class_ranges_pm25": [
+    "below 35.5",
+    "35.5 to 55.4",
+    "55.5 to 125.4",
+    "125.5 and above"
+  ],
+  "features": [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "wind_speed_10m",
+    "surface_pressure",
+    "precipitation",
+    "hour",
+    "month"
+  ],
+  "trained_on": "03 Nov 2025 to 20 Aug 2026",
+  "test_macro_f1": 0.3556,
+  "scikit_learn_version": "1.9.1",
+  "note": "Load with ml/predict.py from the project folder (the saved pipeline uses ml/features.py)."
+}

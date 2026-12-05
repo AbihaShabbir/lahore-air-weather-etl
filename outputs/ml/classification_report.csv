@@ -1,0 +1,5 @@
+class,precision,recall,f1,support
+Good/Moderate,0.6667,0.0095,0.0187,211
+Sensitive groups,0.3919,0.7212,0.5078,495
+Unhealthy,0.7195,0.5114,0.5978,968
+Very unhealthy+,0.2267,0.4359,0.2982,78

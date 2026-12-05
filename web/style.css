@@ -94,3 +94,4 @@ summary { cursor: pointer; color: var(--accent); }
   .two .card { margin-bottom: 16px; }
   .two .card:last-child { margin-bottom: 0; }
 }
+.group .navlink { color: #93b4f5; }

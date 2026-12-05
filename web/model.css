@@ -1,0 +1,15 @@
+/* Extra styles for the Project 2 page (model.html). The base look is in style.css. */
+.group a { color: #93b4f5; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 12px; }
+.sw:first-child { margin-left: 0; }
+.sw.main { background: var(--accent); }
+.sw.light { background: #93b4f5; }
+
+table.cm td, table.cm th { padding: 8px 10px; text-align: center; border: 2px solid #fff; font-size: .82rem; }
+table.cm th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+table.cm th.row { text-align: right; }
+table.cm td b { display: block; font-size: .95rem; }
+table.cm caption { caption-side: bottom; color: var(--muted); font-size: .78rem; padding-top: 6px; }
+
+table.data tr.best td { font-weight: 700; background: #eff6ff; }
+.tag { display: inline-block; background: #dbeafe; color: #1d4ed8; border-radius: 999px; font-size: .72rem; padding: 1px 8px; margin-left: 6px; font-weight: 600; }

@@ -1,0 +1,472 @@
+{
+  "generated": "05 Dec 2026",
+  "sklearn_version": "1.9.1",
+  "data": {
+    "rows": 8760,
+    "train_rows": 6984,
+    "test_rows": 1752,
+    "span_days": 365,
+    "train_start": "03 Nov 2025",
+    "train_end": "20 Aug 2026",
+    "test_start": "22 Aug 2026",
+    "test_end": "02 Nov 2026",
+    "gap_hours": 24,
+    "months_train": [
+      "Nov 2025",
+      "Dec 2025",
+      "Jan 2026",
+      "Feb 2026",
+      "Mar 2026",
+      "Apr 2026",
+      "May 2026",
+      "Jun 2026",
+      "Jul 2026",
+      "Aug 2026"
+    ],
+    "months_test": [
+      "Aug 2026",
+      "Sep 2026",
+      "Oct 2026",
+      "Nov 2026"
+    ],
+    "months_unseen": [
+      "September",
+      "October"
+    ]
+  },
+  "classes": [
+    {
+      "name": "Good/Moderate",
+      "range": "below 35.5",
+      "epa": "Good + Moderate",
+      "train": 1648,
+      "test": 211,
+      "train_pct": 23.6,
+      "test_pct": 12.0
+    },
+    {
+      "name": "Sensitive groups",
+      "range": "35.5 to 55.4",
+      "epa": "Unhealthy for Sensitive Groups",
+      "train": 1717,
+      "test": 495,
+      "train_pct": 24.6,
+      "test_pct": 28.3
+    },
+    {
+      "name": "Unhealthy",
+      "range": "55.5 to 125.4",
+      "epa": "Unhealthy",
+      "train": 2462,
+      "test": 968,
+      "train_pct": 35.3,
+      "test_pct": 55.3
+    },
+    {
+      "name": "Very unhealthy+",
+      "range": "125.5 and above",
+      "epa": "Very Unhealthy + Hazardous",
+      "train": 1157,
+      "test": 78,
+      "train_pct": 16.6,
+      "test_pct": 4.5
+    }
+  ],
+  "features": [
+    {
+      "name": "temperature_2m",
+      "label": "Temperature"
+    },
+    {
+      "name": "relative_humidity_2m",
+      "label": "Humidity"
+    },
+    {
+      "name": "wind_speed_10m",
+      "label": "Wind speed"
+    },
+    {
+      "name": "surface_pressure",
+      "label": "Pressure"
+    },
+    {
+      "name": "precipitation",
+      "label": "Rain"
+    },
+    {
+      "name": "hour",
+      "label": "Hour of day"
+    },
+    {
+      "name": "month",
+      "label": "Month"
+    }
+  ],
+  "cv": {
+    "splits": 4,
+    "gap": 24,
+    "scoring": "macro F1"
+  },
+  "models": [
+    {
+      "name": "Baseline (most frequent class)",
+      "best_params": {},
+      "cv_macro_f1": 0.12839372358898565,
+      "cv_std": 0.02732698216897653,
+      "search": "none",
+      "test": {
+        "accuracy": 0.5525114155251142,
+        "balanced_accuracy": 0.25,
+        "macro_f1": 0.17794117647058824,
+        "per_class": [
+          {
+            "class": "Good/Moderate",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 211
+          },
+          {
+            "class": "Sensitive groups",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 495
+          },
+          {
+            "class": "Unhealthy",
+            "precision": 0.5525114155251142,
+            "recall": 1.0,
+            "f1": 0.711764705882353,
+            "support": 968
+          },
+          {
+            "class": "Very unhealthy+",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 78
+          }
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            211,
+            0
+          ],
+          [
+            0,
+            0,
+            495,
+            0
+          ],
+          [
+            0,
+            0,
+            968,
+            0
+          ],
+          [
+            0,
+            0,
+            78,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Logistic regression",
+      "best_params": {
+        "C": 0.01
+      },
+      "cv_macro_f1": 0.2888289542098967,
+      "cv_std": 0.15155821782350812,
+      "search": "GridSearchCV",
+      "combos_tried": 5,
+      "test": {
+        "accuracy": 0.5331050228310502,
+        "balanced_accuracy": 0.4017438369711097,
+        "macro_f1": 0.33130361066565306,
+        "per_class": [
+          {
+            "class": "Good/Moderate",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 211
+          },
+          {
+            "class": "Sensitive groups",
+            "precision": 0.548,
+            "recall": 0.2767676767676768,
+            "f1": 0.36778523489932885,
+            "support": 495
+          },
+          {
+            "class": "Unhealthy",
+            "precision": 0.5904463586530931,
+            "recall": 0.7789256198347108,
+            "f1": 0.6717149220489977,
+            "support": 968
+          },
+          {
+            "class": "Very unhealthy+",
+            "precision": 0.19282511210762332,
+            "recall": 0.5512820512820513,
+            "f1": 0.2857142857142857,
+            "support": 78
+          }
+        ],
+        "confusion": [
+          [
+            0,
+            41,
+            157,
+            13
+          ],
+          [
+            0,
+            137,
+            331,
+            27
+          ],
+          [
+            2,
+            72,
+            754,
+            140
+          ],
+          [
+            0,
+            0,
+            35,
+            43
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Random forest",
+      "best_params": {
+        "max_depth": 14,
+        "min_samples_leaf": 10
+      },
+      "cv_macro_f1": 0.2968986144882269,
+      "cv_std": 0.1415768255747399,
+      "search": "GridSearchCV",
+      "combos_tried": 6,
+      "test": {
+        "accuracy": 0.5188356164383562,
+        "balanced_accuracy": 0.413027565868475,
+        "macro_f1": 0.3691836690704739,
+        "per_class": [
+          {
+            "class": "Good/Moderate",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 211
+          },
+          {
+            "class": "Sensitive groups",
+            "precision": 0.3856858846918489,
+            "recall": 0.7838383838383839,
+            "f1": 0.5169886742171885,
+            "support": 495
+          },
+          {
+            "class": "Unhealthy",
+            "precision": 0.7391304347826086,
+            "recall": 0.5092975206611571,
+            "f1": 0.6030581039755352,
+            "support": 968
+          },
+          {
+            "class": "Very unhealthy+",
+            "precision": 0.35443037974683544,
+            "recall": 0.358974358974359,
+            "f1": 0.35668789808917195,
+            "support": 78
+          }
+        ],
+        "confusion": [
+          [
+            0,
+            171,
+            35,
+            5
+          ],
+          [
+            0,
+            388,
+            101,
+            6
+          ],
+          [
+            0,
+            435,
+            493,
+            40
+          ],
+          [
+            0,
+            12,
+            38,
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Gradient boosting",
+      "best_params": {
+        "min_samples_leaf": 100,
+        "max_leaf_nodes": 31,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "l2_regularization": 0.0
+      },
+      "cv_macro_f1": 0.3625642031673098,
+      "cv_std": 0.10820851306008207,
+      "search": "RandomizedSearchCV",
+      "combos_tried": 10,
+      "test": {
+        "accuracy": 0.5068493150684932,
+        "balanced_accuracy": 0.41948796661474386,
+        "macro_f1": 0.35564672571585676,
+        "per_class": [
+          {
+            "class": "Good/Moderate",
+            "precision": 0.6666666666666666,
+            "recall": 0.009478672985781991,
+            "f1": 0.018691588785046728,
+            "support": 211
+          },
+          {
+            "class": "Sensitive groups",
+            "precision": 0.3918770581778266,
+            "recall": 0.7212121212121212,
+            "f1": 0.5078236130867709,
+            "support": 495
+          },
+          {
+            "class": "Unhealthy",
+            "precision": 0.7194767441860465,
+            "recall": 0.5113636363636364,
+            "f1": 0.5978260869565217,
+            "support": 968
+          },
+          {
+            "class": "Very unhealthy+",
+            "precision": 0.22666666666666666,
+            "recall": 0.4358974358974359,
+            "f1": 0.2982456140350877,
+            "support": 78
+          }
+        ],
+        "confusion": [
+          [
+            2,
+            168,
+            36,
+            5
+          ],
+          [
+            0,
+            357,
+            126,
+            12
+          ],
+          [
+            1,
+            373,
+            495,
+            99
+          ],
+          [
+            0,
+            13,
+            31,
+            34
+          ]
+        ]
+      }
+    }
+  ],
+  "best": "Gradient boosting",
+  "feature_sets": [
+    {
+      "name": "Weather only",
+      "cv_macro_f1": 0.30314948078285353,
+      "test_macro_f1": 0.3265937303894591,
+      "test_accuracy": 0.4691780821917808
+    },
+    {
+      "name": "Weather + hour",
+      "cv_macro_f1": 0.3203571654982649,
+      "test_macro_f1": 0.3619676150456649,
+      "test_accuracy": 0.5331050228310502
+    },
+    {
+      "name": "Weather + hour + month",
+      "cv_macro_f1": 0.3625642031673098,
+      "test_macro_f1": 0.35564672571585676,
+      "test_accuracy": 0.5068493150684932
+    }
+  ],
+  "permutation": [
+    {
+      "feature": "hour",
+      "label": "Hour of day",
+      "mean": 0.0576,
+      "std": 0.0045
+    },
+    {
+      "feature": "wind_speed_10m",
+      "label": "Wind speed",
+      "mean": 0.0483,
+      "std": 0.0121
+    },
+    {
+      "feature": "temperature_2m",
+      "label": "Temperature",
+      "mean": 0.0107,
+      "std": 0.0079
+    },
+    {
+      "feature": "month",
+      "label": "Month",
+      "mean": 0.0105,
+      "std": 0.0071
+    },
+    {
+      "feature": "relative_humidity_2m",
+      "label": "Humidity",
+      "mean": 0.0078,
+      "std": 0.0087
+    },
+    {
+      "feature": "precipitation",
+      "label": "Rain",
+      "mean": 0.0022,
+      "std": 0.0027
+    },
+    {
+      "feature": "surface_pressure",
+      "label": "Pressure",
+      "mean": -0.0042,
+      "std": 0.0059
+    }
+  ],
+  "findings": [
+    "Best model (chosen by cross-validation on the training data): Gradient boosting (CV macro F1 0.36 ± 0.11). On the final test set it reaches accuracy 51% and macro F1 0.36.",
+    "The baseline that always guesses the most common class scores accuracy 55% but macro F1 only 0.18. Macro F1 is the fairer score here because it counts every class equally.",
+    "The best model beats the baseline by +0.18 macro F1 on the test set. Weather and time of day carry real information about PM2.5 severity, but they do not explain all of it.",
+    "Easiest class: Unhealthy (F1 0.60). Hardest class: Good/Moderate (F1 0.02, only 211 test hours).",
+    "Most important input (permutation importance): Hour of day, shuffling it lowers macro F1 by 0.058; next is Wind speed (0.048). This shows what the model uses, not what causes pollution.",
+    "With weather alone the test macro F1 is 0.33; adding hour and month gives 0.36. Time information helps.",
+    "The data covers about 365 days, so the test months (September, October) never appear in the training set. The model must predict a part of the year it has not seen, which is a hard but honest test."
+  ]
+}

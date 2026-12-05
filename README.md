@@ -60,3 +60,40 @@ This is a scheduled batch job, not real-time: the website shows data up to about
 - **WHO limits** (2021 daily guideline): PM2.5 = 15, PM10 = 45 ug/m3. A day counts only if it has 18+ hourly readings.
 - **Correlation is not causation.** The findings say "association".
 - **The air quality data is modeled (CAMS), not measured by sensors.** This is stated as a limitation on the website.
+
+## Project 2: scikit-learn ML pipeline (`ml/`)
+
+Same dataset, same database. The ML stage predicts the **PM2.5 severity class** of each hour (4 classes from the US EPA Air Quality Index breakpoints) from weather and time of day.
+
+```bash
+pip install -r requirements.txt
+python run_all.py          # Project 1, if you have not run it yet
+python run_ml.py           # Project 2: train, evaluate, save model, write website data
+python -m ml.predict --temp 8 --humidity 90 --wind 3 --pressure 1020 --rain 0 --hour 6 --month 1
+```
+
+Open `web/model.html` after the run to see the model page (it links back to the dashboard).
+
+| File | Job |
+|---|---|
+| `ml/ml_config.py` | Classes and thresholds, features, split sizes, paths |
+| `ml/data.py` | Reads the table from the database, makes the class label, splits by time |
+| `ml/features.py` | `ColumnTransformer` preprocessing + `build_pipeline()` |
+| `ml/models.py` | Baseline, logistic regression, random forest, gradient boosting and their search settings |
+| `ml/train.py` | Tunes (GridSearchCV / RandomizedSearchCV + TimeSeriesSplit), evaluates, explains, saves |
+| `ml/plots.py` | The 6 charts in `outputs/ml/` |
+| `ml/export_ml_web.py` | Writes `web/ml_data.js` for the model page |
+| `ml/predict.py` | Loads `models/pm25_severity_pipeline.joblib` and classifies new weather |
+| `run_ml.py` | Runs train + export |
+| `web/model.html`, `model.js`, `model.css` | The model page |
+
+Outputs: `outputs/ml/` (charts, `model_comparison.csv`, `classification_report.csv`, `permutation_importance.csv`, `ml_findings.md`, `metrics.json`) and `models/` (the saved pipeline).
+
+Design choices (be ready to explain these):
+- **Split by time, not at random.** The newest 20% of hours are the test set (24 h gap), used once. Random splitting would leak neighbouring hours.
+- **TimeSeriesSplit** inside the training data, so validation is always later than training.
+- **Pollutant columns are not inputs**, otherwise the model reads the answer.
+- **Everything is inside one Pipeline**, so scaling and imputing are learned from training data only (no leakage) and the saved file can be reused as is.
+- **Class weights** because the classes are not equally common.
+- **Macro F1** is the main score (accuracy alone is misleading when classes are unbalanced). The model is chosen by cross-validation, never by the test score.
+- **Honest limits:** about one year of data (each season seen once), modeled air quality, no emission data. Importance is not causation.
