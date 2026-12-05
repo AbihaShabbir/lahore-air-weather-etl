@@ -33,12 +33,22 @@ CLASS_EPA = ["Good + Moderate", "Unhealthy for Sensitive Groups", "Unhealthy",
 WEATHER_FEATURES = ["temperature_2m", "relative_humidity_2m", "wind_speed_10m",
                     "surface_pressure"]
 RAIN_FEATURE = "precipitation"            # skewed, so it gets a log transform
+# "Recent weather": what the weather did over the previous 24-72 hours (only the past,
+# never the future). Smog builds up when wind stays weak for days and is washed out by rain,
+# so a single hour of weather is not enough.
+RECENT_FEATURES = ["wind_mean_24h", "wind_mean_72h", "rain_sum_24h", "rain_sum_72h",
+                   "temp_mean_24h", "temp_range_24h", "humidity_mean_24h", "pressure_change_24h"]
+RECENT_RAIN = ["rain_sum_24h", "rain_sum_72h"]        # skewed like rain, so also log-transformed
 TIME_FEATURES = ["hour", "month"]         # made from the timestamp
-FEATURES = WEATHER_FEATURES + [RAIN_FEATURE] + TIME_FEATURES
+FEATURES = WEATHER_FEATURES + [RAIN_FEATURE] + RECENT_FEATURES + TIME_FEATURES
 
 FEATURE_LABELS = {"temperature_2m": "Temperature", "relative_humidity_2m": "Humidity",
                   "wind_speed_10m": "Wind speed", "surface_pressure": "Pressure",
-                  "precipitation": "Rain", "hour": "Hour of day", "month": "Month"}
+                  "precipitation": "Rain", "hour": "Hour of day", "month": "Month",
+                  "wind_mean_24h": "Wind, 24 h avg", "wind_mean_72h": "Wind, 72 h avg",
+                  "rain_sum_24h": "Rain, 24 h total", "rain_sum_72h": "Rain, 72 h total",
+                  "temp_mean_24h": "Temp, 24 h avg", "temp_range_24h": "Temp range, 24 h",
+                  "humidity_mean_24h": "Humidity, 24 h avg", "pressure_change_24h": "Pressure change, 24 h"}
 
 # ---- how we split and validate -------------------------------------------------
 RANDOM_STATE = 42

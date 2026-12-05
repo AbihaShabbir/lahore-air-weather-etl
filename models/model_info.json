@@ -3,9 +3,9 @@
   "best_params": {
     "min_samples_leaf": 100,
     "max_leaf_nodes": 31,
-    "max_depth": 5,
+    "max_depth": 3,
     "learning_rate": 0.05,
-    "l2_regularization": 0.0
+    "l2_regularization": 10.0
   },
   "classes": [
     "Good/Moderate",
@@ -25,11 +25,19 @@
     "wind_speed_10m",
     "surface_pressure",
     "precipitation",
+    "wind_mean_24h",
+    "wind_mean_72h",
+    "rain_sum_24h",
+    "rain_sum_72h",
+    "temp_mean_24h",
+    "temp_range_24h",
+    "humidity_mean_24h",
+    "pressure_change_24h",
     "hour",
     "month"
   ],
   "trained_on": "03 Nov 2025 to 20 Aug 2026",
-  "test_macro_f1": 0.3556,
+  "test_macro_f1": 0.38,
   "scikit_learn_version": "1.9.1",
   "note": "Load with ml/predict.py from the project folder (the saved pipeline uses ml/features.py)."
 }

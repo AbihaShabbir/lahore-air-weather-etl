@@ -1,5 +1,5 @@
 model,search,cv_macro_f1,cv_std,test_accuracy,test_balanced_accuracy,test_macro_f1,best_params
 Baseline (most frequent class),none,0.1284,0.0273,0.5525,0.25,0.1779,{}
-Logistic regression,GridSearchCV,0.2888,0.1516,0.5331,0.4017,0.3313,"{""C"": 0.01}"
-Random forest,GridSearchCV,0.2969,0.1416,0.5188,0.413,0.3692,"{""max_depth"": 14, ""min_samples_leaf"": 10}"
-Gradient boosting,RandomizedSearchCV,0.3626,0.1082,0.5068,0.4195,0.3556,"{""min_samples_leaf"": 100, ""max_leaf_nodes"": 31, ""max_depth"": 5, ""learning_rate"": 0.05, ""l2_regularization"": 0.0}"
+Logistic regression,GridSearchCV,0.3253,0.159,0.3664,0.3798,0.2356,"{""C"": 100}"
+Random forest,GridSearchCV,0.3987,0.1562,0.6027,0.3813,0.3898,"{""max_depth"": 14, ""min_samples_leaf"": 10}"
+Gradient boosting,RandomizedSearchCV,0.4153,0.144,0.5788,0.378,0.38,"{""min_samples_leaf"": 100, ""max_leaf_nodes"": 31, ""max_depth"": 3, ""learning_rate"": 0.05, ""l2_regularization"": 10.0}"

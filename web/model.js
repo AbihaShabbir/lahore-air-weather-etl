@@ -120,7 +120,8 @@ function groupedBars(box, groups, o) {
 function hBars(box, items, o) {
   // items sorted top to bottom: [{label, v, err, tip}]
   const rowH = 34;
-  const f = frame(box, o.label, items.length * rowH + 46, { l: 92, b: 36, r: 56 });
+  const narrow = box.clientWidth < 520;
+  const f = frame(box, o.label, items.length * rowH + 46, { l: narrow ? 112 : 150, b: 36, r: 52 });
   const lo = Math.min(0, ...items.map((i) => i.v - (i.err || 0)));
   const hi = Math.max(...items.map((i) => i.v + (i.err || 0)), 0.01);
   const X = (v) => ((v - lo) / (hi - lo)) * f.iw;
@@ -141,7 +142,7 @@ function hBars(box, items, o) {
     if (it.err) {
       f.g.appendChild(el("line", { x1: X(it.v - it.err), x2: X(it.v + it.err), y1: y + h / 2, y2: y + h / 2, stroke: C.muted }));
     }
-    f.g.appendChild(el("text", { x: -8, y: y + h / 2 + 4, "text-anchor": "end", fill: C.ink, "font-size": 12 }, it.label));
+    f.g.appendChild(el("text", { x: -8, y: y + h / 2 + 4, "text-anchor": "end", fill: C.ink, "font-size": narrow ? 10.5 : 12 }, it.label));
     f.g.appendChild(el("text", { x: X(Math.max(it.v + (it.err || 0), 0)) + 6, y: y + h / 2 + 4, fill: C.muted, "font-size": 11 }, it.v.toFixed(3)));
   });
 }
@@ -281,10 +282,11 @@ function renderText() {
     ["Read", "<code>ml/data.py</code> reads the <code>air_weather</code> table from the SQLite database that Project 1 created. Nothing is downloaded again."],
     ["Label", "PM2.5 is turned into 4 severity classes with the US EPA breakpoints. PM2.5 and the other pollutant columns are <b>not</b> used as inputs, so the model cannot read the answer."],
     ["Split by time", `The oldest 80% of hours train the model and the newest 20% are the test set, with a ${d.gap_hours}-hour gap. No shuffling: the model must predict the future from the past.`],
+    ["Features", "<code>ml/data.py</code> adds <b>recent weather</b> (wind, rain, temperature, humidity and pressure change over the previous 24-72 hours, looking only backwards), because smog builds up over days and is washed out by rain."],
     ["Pipeline", "<code>ml/features.py</code> builds one scikit-learn <code>Pipeline</code>: a <code>ColumnTransformer</code> (fill missing values, scale, log-transform rain, sine/cosine for hour and month) followed by the model."],
     ["Tune", `<code>ml/train.py</code> compares a baseline, logistic regression, random forest and gradient boosting. <code>GridSearchCV</code> and <code>RandomizedSearchCV</code> search the settings with <code>TimeSeriesSplit</code> (${M.cv.splits} folds) and class weights for rare classes.`],
     ["Evaluate", "The test set is scored once per model. We report accuracy, macro F1, a confusion matrix, per-class precision and recall and permutation importance."],
-    ["Save", "The chosen pipeline is saved with <code>joblib</code>, so <code>python -m ml.predict</code> can reload it and classify new weather."],
+    ["Save", "The chosen pipeline is saved with <code>joblib</code>, so <code>python -m ml.predict</code> can reload it and classify any hour of the database."],
   ];
   const ol = $("#steps");
   steps.forEach(([title, body]) => {

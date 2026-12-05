@@ -78,7 +78,7 @@ FIGURES = [
     ("02_model_comparison.png", "Macro F1 of every model: cross-validation (training data) and final test set.", 5.8),
     ("03_confusion_matrix.png", "Confusion matrix of the best model on the test set.", 4.9),
     ("04_permutation_importance.png", "Permutation importance of each input for the best model.", 5.2),
-    ("05_feature_sets.png", "Test macro F1 of the best model with fewer inputs.", 5.0),
+    ("05_feature_sets.png", "Test macro F1 of the best model as inputs are added step by step.", 5.4),
     ("06_test_timeline.png", "Actual and predicted severity through the test period (daily average class).", 6.0),
 ]
 
@@ -123,7 +123,7 @@ def build(args):
         "can the severity level of PM2.5 in a given hour be predicted from the weather and the time of day alone?")
     bullets(doc, [
         "Same data: the cleaned table from Project 1, read straight from the SQLite database.",
-        "New in Project 2: severity classes, a scikit-learn Pipeline with a ColumnTransformer, four compared models, "
+        "New in Project 2: severity classes, recent-weather features, a scikit-learn Pipeline with a ColumnTransformer, four compared models, "
         "time-ordered tuning, an untouched test set, error analysis, feature importance, a saved model and a new web page.",
     ])
 
@@ -136,7 +136,9 @@ def build(args):
           [(c["name"], c["range"], c["epa"], f"{c['train']:,} ({c['train_pct']}%)", f"{c['test']:,} ({c['test_pct']}%)")
            for c in r["classes"]], widths=[1.4, 1.2, 1.9, 1.1, 1.0], right_from=3)
     doc.add_paragraph(
-        "Inputs: temperature, humidity, wind speed, pressure, rain, hour of day and month. The pollutant columns "
+        "Inputs: temperature, humidity, wind speed, pressure and rain at that hour; the recent weather of the previous "
+        "24-72 hours (average wind, rain totals, average and range of temperature, average humidity, pressure change); "
+        "hour of day and month. The recent-weather inputs look only backwards in time. The pollutant columns "
         "(PM2.5, PM10, NO2, O3, CO, SO2) are not inputs, because they rise and fall together with PM2.5 and would let "
         "the model read the answer instead of learning from the weather.")
 
@@ -147,10 +149,14 @@ def build(args):
         f"{d['train_rows']:,} rows) train the model. The newest 20% ({d['test_start']} to {d['test_end']}, "
         f"{d['test_rows']:,} rows) are the test set, used once at the end, with a {d['gap_hours']}-hour gap between them. "
         "A random split would put neighbouring hours of the same smoggy night in both sets and make the model look better than it is.")
-    doc.add_heading("3.2 Preprocessing (ColumnTransformer inside a Pipeline)", level=2)
+    doc.add_heading("3.2 Features and preprocessing (ColumnTransformer inside a Pipeline)", level=2)
+    doc.add_paragraph(
+        "Smog in Lahore builds up over days when wind stays weak and is washed out by rain, so one hour of weather is not "
+        "enough. We therefore added rolling features that summarise the previous 24 and 72 hours. They are computed from "
+        "past hours only, so a row never sees the future.")
     bullets(doc, [
-        "Temperature, humidity, wind, pressure: fill missing values with the median, then standardise.",
-        "Rain: fill, apply log(1 + x) because most hours are dry and a few are very wet, then standardise.",
+        "Temperature, humidity, wind, pressure and the 24-72 hour weather averages: fill missing values with the median, then standardise.",
+        "Rain and the 24-72 hour rain totals: fill, apply log(1 + x) because most hours are dry and a few are very wet, then standardise.",
         "Hour of day and month: converted to sine and cosine, because they are circular (hour 23 is next to hour 0, December is next to January).",
         "All steps sit inside one scikit-learn Pipeline together with the model, so they are learned from training data only and reused unchanged on new data.",
     ])

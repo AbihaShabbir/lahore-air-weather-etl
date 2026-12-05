@@ -1,9 +1,11 @@
-"""Use the SAVED pipeline to predict PM2.5 severity for new weather.
+"""Use the SAVED pipeline to predict PM2.5 severity for an hour in the database.
 
-    python -m ml.predict --temp 8 --humidity 90 --wind 3 --pressure 1020 --rain 0 --hour 6 --month 1
+    python -m ml.predict --when "2026-01-15 07:00"
 
-The saved file already contains the preprocessing AND the model, so we only give it raw
-weather values (this is the point of using a Pipeline + joblib).
+The saved file contains the preprocessing AND the model, so it only needs the raw weather
+columns. The model also uses the weather of the previous 24-72 hours, so it looks the hour up
+in the database (which has that history) instead of asking you to type 20 numbers.
+In Python you can call  predict(rows)  with any DataFrame that has the columns in ml_config.FEATURES.
 """
 import argparse
 import sys
@@ -11,6 +13,7 @@ import sys
 import joblib
 import pandas as pd
 
+from . import data
 from . import ml_config as mc
 
 
@@ -33,22 +36,27 @@ def predict(rows: pd.DataFrame, model=None) -> pd.DataFrame:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("--temp", type=float, required=True, help="temperature, degrees C")
-    p.add_argument("--humidity", type=float, required=True, help="relative humidity, 0-100 %%")
-    p.add_argument("--wind", type=float, required=True, help="wind speed, km/h")
-    p.add_argument("--pressure", type=float, required=True, help="surface pressure, hPa")
-    p.add_argument("--rain", type=float, default=0.0, help="precipitation, mm (default 0)")
-    p.add_argument("--hour", type=int, required=True, help="hour of day, 0-23")
-    p.add_argument("--month", type=int, required=True, help="month number, 1-12")
+    p.add_argument("--when", required=True, help='an hour in the database, e.g. "2026-01-15 07:00"')
     a = p.parse_args()
-    row = pd.DataFrame([{"temperature_2m": a.temp, "relative_humidity_2m": a.humidity,
-                         "wind_speed_10m": a.wind, "surface_pressure": a.pressure,
-                         "precipitation": a.rain, "hour": a.hour, "month": a.month}])
+
+    df = data.add_severity(data.load_from_database())
+    when = pd.Timestamp(a.when).floor("h")
+    row = df[df["time"] == when]
+    if row.empty:
+        raise ValueError(f"{when} is not in the database ({df['time'].min()} to {df['time'].max()})")
+    train, test = data.chronological_split(df)
     res = predict(row).iloc[0]
+    r = row.iloc[0]
+    print(f"Hour: {when:%d %b %Y %H:%M}  |  temperature {r['temperature_2m']:.1f} C, humidity {r['relative_humidity_2m']:.0f}%, "
+          f"wind {r['wind_speed_10m']:.1f} km/h")
     print(f"Predicted PM2.5 severity: {res['predicted_class']}")
     for c in mc.CLASS_NAMES:
         if c in res.index:
             print(f"  {c:<18} {res[c] * 100:5.1f}%")
+    print(f"Actual: {r['severity']} (PM2.5 = {r['pm2_5']:.1f} ug/m3)")
+    where = "in the TEST period (the model never saw it)" if when >= test["time"].min() else \
+            "in the TRAINING data (the model has seen it, so this is not a fair test)"
+    print(f"Note: this hour is {where}.")
 
 
 if __name__ == "__main__":

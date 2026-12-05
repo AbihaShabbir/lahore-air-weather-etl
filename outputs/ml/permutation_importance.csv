@@ -1,8 +1,16 @@
 feature,label,mean,std
-hour,Hour of day,0.0576,0.0045
-wind_speed_10m,Wind speed,0.0483,0.0121
-temperature_2m,Temperature,0.0107,0.0079
-month,Month,0.0105,0.0071
-relative_humidity_2m,Humidity,0.0078,0.0087
-precipitation,Rain,0.0022,0.0027
-surface_pressure,Pressure,-0.0042,0.0059
+relative_humidity_2m,Humidity,0.0498,0.008
+wind_mean_24h,"Wind, 24 h avg",0.0475,0.0075
+hour,Hour of day,0.0448,0.0088
+wind_speed_10m,Wind speed,0.0249,0.009
+rain_sum_24h,"Rain, 24 h total",0.0125,0.0076
+rain_sum_72h,"Rain, 72 h total",0.0114,0.0089
+temp_mean_24h,"Temp, 24 h avg",0.0081,0.0076
+pressure_change_24h,"Pressure change, 24 h",0.0077,0.0044
+temperature_2m,Temperature,0.0044,0.0046
+wind_mean_72h,"Wind, 72 h avg",0.0021,0.0108
+month,Month,0.0006,0.0017
+surface_pressure,Pressure,0.0,0.0032
+precipitation,Rain,-0.0,0.0001
+temp_range_24h,"Temp range, 24 h",-0.0013,0.0034
+humidity_mean_24h,"Humidity, 24 h avg",-0.0054,0.0036

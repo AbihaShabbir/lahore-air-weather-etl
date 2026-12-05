@@ -10,8 +10,31 @@ import config
 from . import ml_config as mc
 
 
+def add_recent_weather(df: pd.DataFrame) -> pd.DataFrame:
+    """Add 'what happened in the last 24-72 hours' columns, using only the PAST.
+
+    Each row looks backwards (rolling windows end at that row's own hour), so a row never
+    sees the future and nothing leaks from test hours into training.
+    """
+    d = df.set_index("time")
+
+    def roll(col, window, how):
+        return getattr(d[col].rolling(window, min_periods=6), how)().to_numpy()
+
+    out = df.copy()
+    out["wind_mean_24h"] = roll("wind_speed_10m", "24h", "mean")
+    out["wind_mean_72h"] = roll("wind_speed_10m", "72h", "mean")
+    out["rain_sum_24h"] = roll("precipitation", "24h", "sum")
+    out["rain_sum_72h"] = roll("precipitation", "72h", "sum")
+    out["temp_mean_24h"] = roll("temperature_2m", "24h", "mean")
+    out["temp_range_24h"] = roll("temperature_2m", "24h", "max") - roll("temperature_2m", "24h", "min")
+    out["humidity_mean_24h"] = roll("relative_humidity_2m", "24h", "mean")
+    out["pressure_change_24h"] = (d["surface_pressure"] - d["surface_pressure"].shift(24)).to_numpy()
+    return out
+
+
 def load_from_database() -> pd.DataFrame:
-    """Read the table that load.py wrote (Project 1) and add hour / month."""
+    """Read the table that load.py wrote (Project 1) and add hour, month and recent weather."""
     if not config.DB_PATH.exists():
         raise FileNotFoundError(
             f"{config.DB_PATH.name} not found. Run  python run_all.py  first (Project 1).")
@@ -23,9 +46,10 @@ def load_from_database() -> pd.DataFrame:
         conn.close()
     if df.empty:
         raise ValueError("The database table is empty - run the Project 1 pipeline first")
+    df = df.sort_values("time").reset_index(drop=True)
     df["hour"] = df["time"].dt.hour
     df["month"] = df["time"].dt.month
-    return df.sort_values("time").reset_index(drop=True)
+    return add_recent_weather(df)
 
 
 def add_severity(df: pd.DataFrame) -> pd.DataFrame:

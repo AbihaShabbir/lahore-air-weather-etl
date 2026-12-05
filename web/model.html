@@ -28,7 +28,7 @@
 
     <section class="card">
       <h2>What is the model predicting?</h2>
-      <p class="note">For each hour, the model sees only the weather and the time, and has to say how bad the PM2.5 level is. The classes follow the US EPA Air Quality Index categories for PM2.5 (the two cleanest and the two worst categories are merged so each class has enough hours to learn from).</p>
+      <p class="note">For each hour, the model sees only the weather (now and over the previous 24-72 hours) and the time, and has to say how bad the PM2.5 level is. The classes follow the US EPA Air Quality Index categories for PM2.5 (the two cleanest and the two worst categories are merged so each class has enough hours to learn from).</p>
       <div class="scroll"><table class="data" id="t-classes"></table></div>
       <div class="legend"><span class="sw light"></span> Training set (older hours) <span class="sw main"></span> Test set (newest hours)</div>
       <div class="chart" id="c-classes"></div>
@@ -59,7 +59,7 @@
     </div>
 
     <section class="card">
-      <h2>Does time information help?</h2>
+      <h2>What do recent weather and time add?</h2>
       <p class="note">The winning model, re-trained with fewer inputs. Dashed line: the baseline that always guesses the most common class.</p>
       <div class="chart" id="c-sets"></div>
     </section>
@@ -80,7 +80,7 @@
       <ul class="findings">
         <li>The target comes from modeled air quality data (CAMS via Open-Meteo), not ground sensors, and one grid point represents all of Lahore.</li>
         <li>Only about one year of hourly data exists, so seasons are seen once. The final test period is a season the model barely or never saw in training.</li>
-        <li>Inputs are weather and time only. Emissions (traffic, industry, crop burning) are not in the data, so a perfect score is not possible.</li>
+        <li>Inputs are weather (current and recent) and time only. Emissions (traffic, industry, crop burning) are not in the data, so a perfect score is not possible.</li>
         <li>Feature importance shows what the model uses, not what causes pollution.</li>
       </ul>
     </section>

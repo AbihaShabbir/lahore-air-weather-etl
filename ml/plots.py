@@ -124,14 +124,14 @@ def permutation(perm: pd.DataFrame):
 def feature_sets(rows: list, baseline_f1: float):
     names = [_wrap(r["name"], 18) for r in rows]
     vals = [r["test_macro_f1"] for r in rows]
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    fig, ax = plt.subplots(figsize=(8, 4.4))
     bars = ax.bar(names, vals, color=[LIGHT] * (len(vals) - 1) + [ACCENT], width=0.55)
     ax.bar_label(bars, fmt="%.2f", padding=3, color=MUTED, fontsize=9)
     ax.axhline(baseline_f1, color=WARN, lw=1.5, ls="--", label="Baseline (always the most common class)")
     ax.legend(frameon=False, loc="upper left")
     ax.set_ylabel("Macro F1 on the test set")
     ax.set_ylim(0, max(max(vals), baseline_f1) * 1.35 + 0.05)
-    ax.set_title("Does adding time information help?")
+    ax.set_title("What do recent weather and time add?")
     ax.grid(axis="x", visible=False)
     _save(fig, "05_feature_sets.png")
 

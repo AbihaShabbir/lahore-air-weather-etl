@@ -94,6 +94,38 @@
       "label": "Rain"
     },
     {
+      "name": "wind_mean_24h",
+      "label": "Wind, 24 h avg"
+    },
+    {
+      "name": "wind_mean_72h",
+      "label": "Wind, 72 h avg"
+    },
+    {
+      "name": "rain_sum_24h",
+      "label": "Rain, 24 h total"
+    },
+    {
+      "name": "rain_sum_72h",
+      "label": "Rain, 72 h total"
+    },
+    {
+      "name": "temp_mean_24h",
+      "label": "Temp, 24 h avg"
+    },
+    {
+      "name": "temp_range_24h",
+      "label": "Temp range, 24 h"
+    },
+    {
+      "name": "humidity_mean_24h",
+      "label": "Humidity, 24 h avg"
+    },
+    {
+      "name": "pressure_change_24h",
+      "label": "Pressure change, 24 h"
+    },
+    {
       "name": "hour",
       "label": "Hour of day"
     },
@@ -179,16 +211,16 @@
     {
       "name": "Logistic regression",
       "best_params": {
-        "C": 0.01
+        "C": 100
       },
-      "cv_macro_f1": 0.2888289542098967,
-      "cv_std": 0.15155821782350812,
+      "cv_macro_f1": 0.32531057323322476,
+      "cv_std": 0.15897636646206587,
       "search": "GridSearchCV",
       "combos_tried": 5,
       "test": {
-        "accuracy": 0.5331050228310502,
-        "balanced_accuracy": 0.4017438369711097,
-        "macro_f1": 0.33130361066565306,
+        "accuracy": 0.3664383561643836,
+        "balanced_accuracy": 0.3797948894539804,
+        "macro_f1": 0.23561411835472762,
         "per_class": [
           {
             "class": "Good/Moderate",
@@ -199,50 +231,50 @@
           },
           {
             "class": "Sensitive groups",
-            "precision": 0.548,
-            "recall": 0.2767676767676768,
-            "f1": 0.36778523489932885,
+            "precision": 0.32644628099173556,
+            "recall": 0.1595959595959596,
+            "f1": 0.21438263229308005,
             "support": 495
           },
           {
             "class": "Unhealthy",
-            "precision": 0.5904463586530931,
-            "recall": 0.7789256198347108,
-            "f1": 0.6717149220489977,
+            "precision": 0.5035460992907801,
+            "recall": 0.5134297520661157,
+            "f1": 0.5084398976982097,
             "support": 968
           },
           {
             "class": "Very unhealthy+",
-            "precision": 0.19282511210762332,
-            "recall": 0.5512820512820513,
-            "f1": 0.2857142857142857,
+            "precision": 0.12619502868068833,
+            "recall": 0.8461538461538461,
+            "f1": 0.21963394342762063,
             "support": 78
           }
         ],
         "confusion": [
           [
             0,
-            41,
-            157,
-            13
+            90,
+            106,
+            15
           ],
           [
             0,
-            137,
-            331,
-            27
-          ],
-          [
-            2,
-            72,
-            754,
-            140
+            79,
+            377,
+            39
           ],
           [
             0,
+            68,
+            497,
+            403
+          ],
+          [
             0,
-            35,
-            43
+            5,
+            7,
+            66
           ]
         ]
       }
@@ -253,68 +285,68 @@
         "max_depth": 14,
         "min_samples_leaf": 10
       },
-      "cv_macro_f1": 0.2968986144882269,
-      "cv_std": 0.1415768255747399,
+      "cv_macro_f1": 0.39871582239160047,
+      "cv_std": 0.15617684580582383,
       "search": "GridSearchCV",
       "combos_tried": 6,
       "test": {
-        "accuracy": 0.5188356164383562,
-        "balanced_accuracy": 0.413027565868475,
-        "macro_f1": 0.3691836690704739,
+        "accuracy": 0.6027397260273972,
+        "balanced_accuracy": 0.38133227805513453,
+        "macro_f1": 0.389842472679045,
         "per_class": [
           {
             "class": "Good/Moderate",
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0,
+            "precision": 0.627906976744186,
+            "recall": 0.12796208530805686,
+            "f1": 0.2125984251968504,
             "support": 211
           },
           {
             "class": "Sensitive groups",
-            "precision": 0.3856858846918489,
-            "recall": 0.7838383838383839,
-            "f1": 0.5169886742171885,
+            "precision": 0.4478330658105939,
+            "recall": 0.5636363636363636,
+            "f1": 0.4991055456171735,
             "support": 495
           },
           {
             "class": "Unhealthy",
-            "precision": 0.7391304347826086,
-            "recall": 0.5092975206611571,
-            "f1": 0.6030581039755352,
+            "precision": 0.6891766882516188,
+            "recall": 0.7696280991735537,
+            "f1": 0.7271839921913128,
             "support": 968
           },
           {
             "class": "Very unhealthy+",
-            "precision": 0.35443037974683544,
-            "recall": 0.358974358974359,
-            "f1": 0.35668789808917195,
+            "precision": 1.0,
+            "recall": 0.0641025641025641,
+            "f1": 0.12048192771084337,
             "support": 78
           }
         ],
         "confusion": [
           [
+            27,
+            119,
+            65,
+            0
+          ],
+          [
+            11,
+            279,
+            205,
+            0
+          ],
+          [
+            5,
+            218,
+            745,
+            0
+          ],
+          [
             0,
-            171,
-            35,
+            7,
+            66,
             5
-          ],
-          [
-            0,
-            388,
-            101,
-            6
-          ],
-          [
-            0,
-            435,
-            493,
-            40
-          ],
-          [
-            0,
-            12,
-            38,
-            28
           ]
         ]
       }
@@ -324,72 +356,72 @@
       "best_params": {
         "min_samples_leaf": 100,
         "max_leaf_nodes": 31,
-        "max_depth": 5,
+        "max_depth": 3,
         "learning_rate": 0.05,
-        "l2_regularization": 0.0
+        "l2_regularization": 10.0
       },
-      "cv_macro_f1": 0.3625642031673098,
-      "cv_std": 0.10820851306008207,
+      "cv_macro_f1": 0.4152617595943501,
+      "cv_std": 0.14398740933128382,
       "search": "RandomizedSearchCV",
       "combos_tried": 10,
       "test": {
-        "accuracy": 0.5068493150684932,
-        "balanced_accuracy": 0.41948796661474386,
-        "macro_f1": 0.35564672571585676,
+        "accuracy": 0.5787671232876712,
+        "balanced_accuracy": 0.3780122003517092,
+        "macro_f1": 0.3800185857012641,
         "per_class": [
           {
             "class": "Good/Moderate",
-            "precision": 0.6666666666666666,
-            "recall": 0.009478672985781991,
-            "f1": 0.018691588785046728,
+            "precision": 0.4897959183673469,
+            "recall": 0.11374407582938388,
+            "f1": 0.18461538461538463,
             "support": 211
           },
           {
             "class": "Sensitive groups",
-            "precision": 0.3918770581778266,
-            "recall": 0.7212121212121212,
-            "f1": 0.5078236130867709,
+            "precision": 0.4431818181818182,
+            "recall": 0.5515151515151515,
+            "f1": 0.49144914491449143,
             "support": 495
           },
           {
             "class": "Unhealthy",
-            "precision": 0.7194767441860465,
-            "recall": 0.5113636363636364,
-            "f1": 0.5978260869565217,
+            "precision": 0.6853823814133592,
+            "recall": 0.731404958677686,
+            "f1": 0.7076461769115442,
             "support": 968
           },
           {
             "class": "Very unhealthy+",
-            "precision": 0.22666666666666666,
-            "recall": 0.4358974358974359,
-            "f1": 0.2982456140350877,
+            "precision": 0.16666666666666666,
+            "recall": 0.11538461538461539,
+            "f1": 0.13636363636363635,
             "support": 78
           }
         ],
         "confusion": [
           [
-            2,
-            168,
-            36,
-            5
+            24,
+            127,
+            60,
+            0
+          ],
+          [
+            18,
+            273,
+            202,
+            2
+          ],
+          [
+            7,
+            210,
+            708,
+            43
           ],
           [
             0,
-            357,
-            126,
-            12
-          ],
-          [
-            1,
-            373,
-            495,
-            99
-          ],
-          [
-            0,
-            13,
-            31,
-            34
+            6,
+            63,
+            9
           ]
         ]
       }
@@ -398,75 +430,130 @@
   "best": "Gradient boosting",
   "feature_sets": [
     {
-      "name": "Weather only",
-      "cv_macro_f1": 0.30314948078285353,
-      "test_macro_f1": 0.3265937303894591,
-      "test_accuracy": 0.4691780821917808
+      "name": "Current weather only",
+      "cv_macro_f1": 0.2864377315902514,
+      "test_macro_f1": 0.3239011159821994,
+      "test_accuracy": 0.4697488584474886
     },
     {
-      "name": "Weather + hour",
-      "cv_macro_f1": 0.3203571654982649,
-      "test_macro_f1": 0.3619676150456649,
-      "test_accuracy": 0.5331050228310502
+      "name": "+ recent weather (24-72 h)",
+      "cv_macro_f1": 0.37684424968664565,
+      "test_macro_f1": 0.38242722351706093,
+      "test_accuracy": 0.5536529680365296
     },
     {
-      "name": "Weather + hour + month",
-      "cv_macro_f1": 0.3625642031673098,
-      "test_macro_f1": 0.35564672571585676,
-      "test_accuracy": 0.5068493150684932
+      "name": "+ hour of day",
+      "cv_macro_f1": 0.396872288987274,
+      "test_macro_f1": 0.4095290004884783,
+      "test_accuracy": 0.5730593607305936
+    },
+    {
+      "name": "+ month (all inputs)",
+      "cv_macro_f1": 0.4152617595943501,
+      "test_macro_f1": 0.3800185857012641,
+      "test_accuracy": 0.5787671232876712
     }
   ],
   "permutation": [
     {
+      "feature": "relative_humidity_2m",
+      "label": "Humidity",
+      "mean": 0.0498,
+      "std": 0.008
+    },
+    {
+      "feature": "wind_mean_24h",
+      "label": "Wind, 24 h avg",
+      "mean": 0.0475,
+      "std": 0.0075
+    },
+    {
       "feature": "hour",
       "label": "Hour of day",
-      "mean": 0.0576,
-      "std": 0.0045
+      "mean": 0.0448,
+      "std": 0.0088
     },
     {
       "feature": "wind_speed_10m",
       "label": "Wind speed",
-      "mean": 0.0483,
-      "std": 0.0121
+      "mean": 0.0249,
+      "std": 0.009
+    },
+    {
+      "feature": "rain_sum_24h",
+      "label": "Rain, 24 h total",
+      "mean": 0.0125,
+      "std": 0.0076
+    },
+    {
+      "feature": "rain_sum_72h",
+      "label": "Rain, 72 h total",
+      "mean": 0.0114,
+      "std": 0.0089
+    },
+    {
+      "feature": "temp_mean_24h",
+      "label": "Temp, 24 h avg",
+      "mean": 0.0081,
+      "std": 0.0076
+    },
+    {
+      "feature": "pressure_change_24h",
+      "label": "Pressure change, 24 h",
+      "mean": 0.0077,
+      "std": 0.0044
     },
     {
       "feature": "temperature_2m",
       "label": "Temperature",
-      "mean": 0.0107,
-      "std": 0.0079
+      "mean": 0.0044,
+      "std": 0.0046
+    },
+    {
+      "feature": "wind_mean_72h",
+      "label": "Wind, 72 h avg",
+      "mean": 0.0021,
+      "std": 0.0108
     },
     {
       "feature": "month",
       "label": "Month",
-      "mean": 0.0105,
-      "std": 0.0071
-    },
-    {
-      "feature": "relative_humidity_2m",
-      "label": "Humidity",
-      "mean": 0.0078,
-      "std": 0.0087
-    },
-    {
-      "feature": "precipitation",
-      "label": "Rain",
-      "mean": 0.0022,
-      "std": 0.0027
+      "mean": 0.0006,
+      "std": 0.0017
     },
     {
       "feature": "surface_pressure",
       "label": "Pressure",
-      "mean": -0.0042,
-      "std": 0.0059
+      "mean": 0.0,
+      "std": 0.0032
+    },
+    {
+      "feature": "precipitation",
+      "label": "Rain",
+      "mean": -0.0,
+      "std": 0.0001
+    },
+    {
+      "feature": "temp_range_24h",
+      "label": "Temp range, 24 h",
+      "mean": -0.0013,
+      "std": 0.0034
+    },
+    {
+      "feature": "humidity_mean_24h",
+      "label": "Humidity, 24 h avg",
+      "mean": -0.0054,
+      "std": 0.0036
     }
   ],
   "findings": [
-    "Best model (chosen by cross-validation on the training data): Gradient boosting (CV macro F1 0.36 ± 0.11). On the final test set it reaches accuracy 51% and macro F1 0.36.",
+    "Best model (chosen by cross-validation on the training data): Gradient boosting (CV macro F1 0.42 ± 0.14). On the final test set it reaches accuracy 58% and macro F1 0.38.",
     "The baseline that always guesses the most common class scores accuracy 55% but macro F1 only 0.18. Macro F1 is the fairer score here because it counts every class equally.",
-    "The best model beats the baseline by +0.18 macro F1 on the test set. Weather and time of day carry real information about PM2.5 severity, but they do not explain all of it.",
-    "Easiest class: Unhealthy (F1 0.60). Hardest class: Good/Moderate (F1 0.02, only 211 test hours).",
-    "Most important input (permutation importance): Hour of day, shuffling it lowers macro F1 by 0.058; next is Wind speed (0.048). This shows what the model uses, not what causes pollution.",
-    "With weather alone the test macro F1 is 0.33; adding hour and month gives 0.36. Time information helps.",
+    "The best model beats the baseline by +0.20 macro F1 on the test set. Weather and time of day carry real information about PM2.5 severity, but they do not explain all of it.",
+    "Easiest class: Unhealthy (F1 0.71). Hardest class: Very unhealthy+ (F1 0.14, only 78 test hours).",
+    "Most important input (permutation importance): Humidity, shuffling it lowers macro F1 by 0.050; next is Wind, 24 h avg (0.048). This shows what the model uses, not what causes pollution.",
+    "Inputs step by step (test macro F1): current weather only 0.32; adding the recent weather of the last 24-72 h 0.38; adding hour of day 0.41; adding month 0.38. Recent weather helps. Month does not clearly help (with one year of data the model has seen each month only once).",
+    "The cross-validation gap between the best two models (Gradient boosting and Random forest) is smaller than the fold-to-fold spread (± 0.14), so we cannot say that one is truly better than the other on this small dataset.",
     "The data covers about 365 days, so the test months (September, October) never appear in the training set. The model must predict a part of the year it has not seen, which is a hard but honest test."
   ]
 }

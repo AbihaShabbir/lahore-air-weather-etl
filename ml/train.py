@@ -89,13 +89,15 @@ def fit_candidate(c, X_train, y_train, cv):
 
 
 def feature_set_study(best, X_train, y_train, X_test, y_test, cv):
-    """Re-train the winning model with fewer inputs, to see what the time features add."""
+    """Re-train the winning model with fewer inputs, to see what recent weather and time add."""
     best_params = {f"model__{k}": v for k, v in best["info"]["best_params"].items()}
     rows = []
-    for name, use_hour, use_month in [("Weather only", False, False),
-                                      ("Weather + hour", True, False),
-                                      ("Weather + hour + month", True, True)]:
-        pipe = features.build_pipeline(clone(best["estimator"]), use_hour, use_month)
+    for name, use_recent, use_hour, use_month in [
+            ("Current weather only", False, False, False),
+            ("+ recent weather (24-72 h)", True, False, False),
+            ("+ hour of day", True, True, False),
+            ("+ month (all inputs)", True, True, True)]:
+        pipe = features.build_pipeline(clone(best["estimator"]), use_recent, use_hour, use_month)
         pipe.set_params(**best_params)
         scores = cross_val_score(pipe, X_train, y_train, cv=cv, scoring="f1_macro")
         pipe.fit(X_train, y_train)
@@ -150,11 +152,27 @@ def build_findings(res: dict) -> list:
         if len(perm) > 1:
             line += f"; next is {perm[1]['label']} ({perm[1]['mean']:.3f})"
         out.append(line + ". This shows what the model uses, not what causes pollution.")
-    fs = {r["name"]: r for r in res["feature_sets"]}
-    if "Weather only" in fs and "Weather + hour + month" in fs:
-        a, b = fs["Weather only"]["test_macro_f1"], fs["Weather + hour + month"]["test_macro_f1"]
-        out.append(f"With weather alone the test macro F1 is {a:.2f}; adding hour and month gives {b:.2f}. "
-                   f"{'Time information helps.' if b > a + 0.01 else 'Time information adds little on this test set.' if abs(b - a) <= 0.01 else 'Time information did not help on this test set.'}")
+    fs = res["feature_sets"]
+    if len(fs) == 4:
+        cur, rec, hr, mo = (f["test_macro_f1"] for f in fs)
+        out.append(
+            f"Inputs step by step (test macro F1): current weather only {cur:.2f}; adding the recent weather of the "
+            f"last 24-72 h {rec:.2f}; adding hour of day {hr:.2f}; adding month {mo:.2f}. "
+            + ("Recent weather helps. " if rec > cur + 0.03 else "Recent weather changes little. ")
+            + ("Month helps." if mo > hr + 0.03 else "Month does not clearly help (with one year of data the model has "
+                                                      "seen each month only once)."))
+    ranked = sorted([m for m in res["models"] if m["search"] != "none"], key=lambda m: -m["cv_macro_f1"])
+    if len(ranked) > 1 and ranked[0]["cv_macro_f1"] - ranked[1]["cv_macro_f1"] < ranked[0]["cv_std"]:
+        out.append(
+            f"The cross-validation gap between the best two models ({ranked[0]['name']} and {ranked[1]['name']}) is "
+            f"smaller than the fold-to-fold spread (± {ranked[0]['cv_std']:.2f}), so we cannot say that one is truly better "
+            f"than the other on this small dataset.")
+    if best["test"]["accuracy"] < base["test"]["accuracy"]:
+        out.append(
+            f"The best model's accuracy ({pct(best['test']['accuracy'])}) is below the baseline's "
+            f"({pct(base['test']['accuracy'])}) because the baseline always guesses the most common class, which is "
+            f"right on more than half of the test hours. Macro F1 and balanced accuracy "
+            f"({pct(best['test']['balanced_accuracy'])} vs {pct(base['test']['balanced_accuracy'])}) show the model is more useful.")
     d = res["data"]
     if d["months_unseen"]:
         out.append(f"The data covers about {d['span_days']} days, so the test months ({', '.join(d['months_unseen'])}) "
