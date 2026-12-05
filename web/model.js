@@ -277,26 +277,6 @@ function renderText() {
   $("#generated").textContent = "Model results generated " + M.generated + ".";
   const ul = $("#findings");
   M.findings.forEach((f) => ul.appendChild(html("li", "", f)));
-
-  const steps = [
-    ["Read", "<code>ml/data.py</code> reads the <code>air_weather</code> table from the SQLite database that Project 1 created. Nothing is downloaded again."],
-    ["Label", "PM2.5 is turned into 4 severity classes with the US EPA breakpoints. PM2.5 and the other pollutant columns are <b>not</b> used as inputs, so the model cannot read the answer."],
-    ["Split by time", `The oldest 80% of hours train the model and the newest 20% are the test set, with a ${d.gap_hours}-hour gap. No shuffling: the model must predict the future from the past.`],
-    ["Features", "<code>ml/data.py</code> adds <b>recent weather</b> (wind, rain, temperature, humidity and pressure change over the previous 24-72 hours, looking only backwards), because smog builds up over days and is washed out by rain."],
-    ["Pipeline", "<code>ml/features.py</code> builds one scikit-learn <code>Pipeline</code>: a <code>ColumnTransformer</code> (fill missing values, scale, log-transform rain, sine/cosine for hour and month) followed by the model."],
-    ["Tune", `<code>ml/train.py</code> compares a baseline, logistic regression, random forest and gradient boosting. <code>GridSearchCV</code> and <code>RandomizedSearchCV</code> search the settings with <code>TimeSeriesSplit</code> (${M.cv.splits} folds) and class weights for rare classes.`],
-    ["Evaluate", "The test set is scored once per model. We report accuracy, macro F1, a confusion matrix, per-class precision and recall and permutation importance."],
-    ["Save", "The chosen pipeline is saved with <code>joblib</code>, so <code>python -m ml.predict</code> can reload it and classify any hour of the database."],
-  ];
-  const ol = $("#steps");
-  steps.forEach(([title, body]) => {
-    const li = html("li");
-    li.appendChild(html("h3", "", title));
-    const p = html("p");
-    p.innerHTML = body;           // written by us above, not user input
-    li.appendChild(p);
-    ol.appendChild(li);
-  });
 }
 
 /* ---------- start ---------- */
