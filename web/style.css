@@ -79,12 +79,6 @@ summary { cursor: pointer; color: var(--accent); }
 .findings { margin: 8px 0 4px; padding-left: 20px; }
 .findings li { margin: 6px 0; }
 
-.steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; counter-reset: step; }
-.steps li { counter-increment: step; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.steps li::before { content: counter(step); display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 700; margin-right: 8px; }
-.steps h3 { display: inline; margin: 0; font-size: 1rem; }
-.steps p { margin: 6px 0 0; font-size: .88rem; color: #374151; }
-.steps code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: .82rem; }
 
 .foot { color: var(--muted); font-size: .82rem; padding-bottom: 28px; }
 .foot a { color: var(--accent); }

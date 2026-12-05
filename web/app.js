@@ -281,26 +281,6 @@ function renderText() {
   document.querySelectorAll(".who-val").forEach((e) => { e.textContent = D.meta.who_pm25; });
   const ul = $("#findings");
   D.findings.forEach((f) => ul.appendChild(html("li", "", f)));
-
-  const p = D.pipeline || {};
-  const n = (v) => (v === undefined ? "?" : Number(v).toLocaleString());
-  const steps = [
-    ["Extract", `<code>extract.py</code> calls two free Open-Meteo APIs (air quality and weather) with Python <code>requests</code> and saves the raw JSON unchanged. ${n(p.air_rows_raw)} hourly rows came back.`],
-    ["Transform", `<code>transform.py</code> turns the JSON into <code>pandas</code> tables, merges them on time, removes ${n(p.duplicates_removed)} duplicate rows and fills gaps of up to 3 hours. ${n(p.rows_after_merge)} rows after merging.`],
-    ["Validate", `<code>schema.py</code> defines a <code>Pydantic</code> model (for example humidity must be 0-100). Every row is checked: ${n(p.rows_valid)} valid, ${n(p.rows_rejected)} rejected.`],
-    ["Load", `<code>load.py</code> writes the valid rows into a SQLite database (<code>air_weather</code> table, ${n(p.rows_in_database)} rows) using SQLAlchemy.`],
-    ["EDA", `<code>eda.py</code> reads the data back from the database and produces statistics, charts, correlations and the WHO-limit analysis.`],
-    ["Website", `<code>export_web_data.py</code> summarises the database into <code>data.js</code>. This page is plain HTML, CSS and JavaScript that draws the charts from it.`],
-  ];
-  const ol = $("#steps");
-  steps.forEach(([title, body]) => {
-    const li = html("li");
-    li.appendChild(html("h3", "", title));
-    const para = html("p");
-    para.innerHTML = body;          // the text above is written by us, not user input
-    li.appendChild(para);
-    ol.appendChild(li);
-  });
 }
 
 /* ---------- start ---------- */
