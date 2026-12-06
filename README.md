@@ -15,6 +15,14 @@ If one stage fails, run just that file, e.g. `python transform.py`.
 To see the website on your own computer, double-click `web/index.html` after the run.
 To see the EDA as a notebook, open `eda_notebook.ipynb` in VS Code and click **Run All**.
 
+## Configuration (.env)
+
+API settings are read by a `Settings` class in `config.py` (pydantic-settings): the two Open-Meteo URLs, latitude, longitude, timezone, start/end date and an optional API key.
+Every setting has a default equal to the normal project value, so the pipeline runs with **no** `.env` file (GitHub Actions has none).
+To change a value, copy `.env.example` to `.env` and edit it, e.g. `LATITUDE=31.52`. Environment variables of the same name also work.
+`OPEN_METEO_API_KEY` is empty by default (the free API needs no key); if you set it, `extract.py` sends it as the `apikey` parameter.
+`.env` is in `.gitignore` and is never committed; `.env.example` is.
+
 ## The pipeline
 
 ```

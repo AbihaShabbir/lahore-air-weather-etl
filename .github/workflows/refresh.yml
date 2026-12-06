@@ -32,7 +32,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies (no jupyter)
-        run: pip install requests pandas pydantic sqlalchemy matplotlib seaborn
+        run: pip install requests pandas pydantic pydantic-settings sqlalchemy matplotlib seaborn
 
       - name: Run the pipeline (all 5 stages)
         run: python run_all.py

@@ -1,6 +1,7 @@
 requests
 pandas
 pydantic
+pydantic-settings
 sqlalchemy
 matplotlib
 seaborn

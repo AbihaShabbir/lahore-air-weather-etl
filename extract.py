@@ -42,19 +42,22 @@ def fetch(url: str, params: dict, out_path, retries: int = 4) -> dict:
 
 
 def main():
+    s = config.settings
     common = {
-        "latitude": config.LAT,
-        "longitude": config.LON,
-        "start_date": config.START_DATE,
-        "end_date": config.END_DATE,
-        "timezone": config.TIMEZONE,
+        "latitude": s.latitude,
+        "longitude": s.longitude,
+        "start_date": s.start_date,
+        "end_date": s.end_date,
+        "timezone": s.timezone,
     }
+    if s.open_meteo_api_key:          # only sent when a key is set in .env
+        common["apikey"] = s.open_meteo_api_key
     print("Extracting air quality ...")
-    fetch(config.AIR_URL,
+    fetch(s.air_quality_url,
           {**common, "hourly": ",".join(config.AIR_VARS)},
           config.RAW_DIR / "air_quality.json")
     print("Extracting weather ...")
-    fetch(config.WEATHER_URL,
+    fetch(s.weather_url,
           {**common, "hourly": ",".join(config.WEATHER_VARS)},
           config.RAW_DIR / "weather.json")
 
