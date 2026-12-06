@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 3: PyTorch + MLflow</title>
+  <meta name="description" content="Project 3: a PyTorch neural network tuned with Optuna and tracked with MLflow, predicting the PM2.5 severity class in Lahore.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="model.css">
+  <link rel="stylesheet" href="deep.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Programming for AI · Fall 2026 · Project 3</p>
+      <h1>Project 3: PyTorch + MLflow</h1>
+      <p class="sub" id="subtitle">Same Lahore dataset, same classes and test set as Project 2</p>
+      <p class="group">Group: 2025-AI-254 · 2025-AI-255 · 2025-AI-260 · <a href="model.html">&larr; Project 2 model page</a> · <a href="index.html">Project 1 dashboard</a></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="error" class="error" hidden></div>
+
+    <section aria-labelledby="h-kpi">
+      <h2 id="h-kpi" class="sr-only">Key numbers</h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="card">
+      <h2>Project 2 vs Project 3</h2>
+      <p class="note">All three models are scored on the same test set: the newest hours, which no model saw while training or tuning. Macro F1 counts every class equally, so it is the main score.</p>
+      <div class="legend"><span class="sw grey"></span> Baseline (most frequent class) <span class="sw light"></span> <span id="p2-name">Project 2</span> <span class="sw main"></span> Project 3: PyTorch MLP</div>
+      <div class="chart" id="c-compare"></div>
+      <div class="scroll"><table class="data" id="t-compare"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Optuna search</h2>
+      <p class="note" id="optuna-note">Each trial is one set of hyperparameters, scored by time-series cross-validation on the training data only.</p>
+      <div class="legend"><span class="key dot"></span> Finished trial (mean of all folds) <span class="key cross">&times;</span> Pruned trial (stopped early, no full score) <span class="key line"></span> Best so far</div>
+      <div class="chart" id="c-trials"></div>
+      <p class="note" id="best-params"></p>
+    </section>
+
+    <section class="card">
+      <h2>Where does the model go wrong?</h2>
+      <p class="note">Test set. Rows are the actual class, columns the predicted class. Each cell shows hours and the share of that actual class.</p>
+      <div class="scroll"><table class="cm" id="t-cm"></table></div>
+      <h3>Per-class scores</h3>
+      <div class="scroll"><table class="data" id="t-perclass"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Key findings</h2>
+      <ul class="findings" id="findings"></ul>
+    </section>
+
+    <section class="card">
+      <h2>MLflow</h2>
+      <ul class="findings" id="mlflow"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Limitations</h2>
+      <ul class="findings">
+        <li>Only about one year of modeled air-quality data (CAMS via Open-Meteo) exists, and the test months never appear in the training data.</li>
+        <li>There is one test period and one final training run, so small differences between models are not conclusive.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Data: <a href="https://open-meteo.com/">Open-Meteo</a> Air Quality and Historical Weather APIs. Classes: US EPA Air Quality Index PM2.5 breakpoints (2024). <span id="generated"></span></p>
+  </footer>
+
+  <div id="tip" class="tip" hidden></div>
+
+  <script src="dl_data.js"></script>
+  <script src="deep.js"></script>
+</body>
+</html>

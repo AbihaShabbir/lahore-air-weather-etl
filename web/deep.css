@@ -1,0 +1,19 @@
+/* Extra styles for the Project 3 page (deep.html). Base look: style.css + model.css. */
+.sw.grey { background: #d1d5db; }
+.key { display: inline-block; vertical-align: middle; margin: 0 4px 0 12px; }
+.key:first-child { margin-left: 0; }
+.key.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.key.cross { color: var(--muted); font-weight: 700; line-height: 1; }
+.key.line { width: 22px; border-top: 2px solid var(--warn); }
+.kpi .value.small { font-size: 1.15rem; word-break: break-word; }
+code { background: #f3f4f6; padding: 1px 6px; border-radius: 4px; font-size: .84rem; word-break: break-all; }
+code.nowrap { white-space: nowrap; word-break: normal; }
+
+/* phones: let the confusion matrix and per-class table fit without sideways scrolling */
+@media (max-width: 600px) {
+  table.cm .pfx { display: none; }
+  table.cm td, table.cm th { padding: 6px 3px; font-size: .72rem; }
+  table.cm th { max-width: 78px; }
+  table.cm td b { font-size: .85rem; }
+  #t-perclass th, #t-perclass td, #t-compare th, #t-compare td { padding: 5px 5px; }
+}
