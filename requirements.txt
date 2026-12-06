@@ -9,3 +9,6 @@ jupyter
 python-docx
 scikit-learn>=1.3
 joblib
+torch
+mlflow
+optuna
