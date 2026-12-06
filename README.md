@@ -106,3 +106,9 @@ Design choices (be ready to explain these):
 - **Class weights** because the classes are not equally common.
 - **Macro F1** is the main score (accuracy alone is misleading when classes are unbalanced). The model is chosen by cross-validation, never by the test score.
 - **Honest limits:** about one year of data (each season seen once), modeled air quality, no emission data. Importance is not causation.
+
+## Project 3: PyTorch + MLflow (`dl/`)
+
+Use the Project 3 venv: `D:\pfai-venv\Scripts\python.exe -m dl.run_one` trains a PyTorch MLP (same data, classes, features and split as Project 2; validation = newest 20% of the training part; the test set is not used yet).
+Every run is recorded by MLflow in `mlflow.db` (params, per-epoch metrics, learning curve, model); view them with `mlflow ui --backend-store-uri sqlite:///mlflow.db` and open http://127.0.0.1:5000.
+Optuna (hyperparameter search) is installed for the next step; `mlflow.db`, `mlruns/` and `mlartifacts/` are in `.gitignore`.

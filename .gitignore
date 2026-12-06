@@ -12,3 +12,6 @@ report.docx
 VIVA_NOTES_P2.md
 report_project2.docx
 .env
+mlflow.db
+mlruns/
+mlartifacts/
