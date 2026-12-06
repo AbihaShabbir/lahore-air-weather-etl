@@ -1,0 +1,289 @@
+{
+  "generated": "06 Dec 2026",
+  "torch_version": "2.15.0+cpu",
+  "mlflow_version": "3.18.0",
+  "sklearn_version": "1.9.1",
+  "data": {
+    "train_rows": 6984,
+    "test_rows": 1752,
+    "train_start": "03 Nov 2025",
+    "train_end": "20 Aug 2026",
+    "test_start": "22 Aug 2026",
+    "test_end": "02 Nov 2026",
+    "same_test_period_as_project2": "22 Aug 2026 to 02 Nov 2026"
+  },
+  "tuning": {
+    "n_trials": 25,
+    "n_complete": 19,
+    "n_pruned": 6,
+    "best_trial": 10,
+    "best_params": {
+      "n_layers": 3,
+      "hidden_size": 128,
+      "dropout": 0.0477406200807195,
+      "lr": 0.0039036346064402704,
+      "weight_decay": 2.4213554893651686e-06,
+      "batch_size": 64
+    },
+    "best_cv_macro_f1": 0.44066852317577776,
+    "best_cv_std": 0.1546755430635895,
+    "best_fold_f1s": [
+      0.5956444783115422,
+      0.5950208361668843,
+      0.2886428129726884,
+      0.2833659652519963
+    ],
+    "best_fold_epochs": [
+      26,
+      4,
+      47,
+      1
+    ],
+    "best_median_epoch": 15,
+    "seconds": 323.9
+  },
+  "final": {
+    "hidden_sizes": [
+      128,
+      128,
+      128
+    ],
+    "epochs": 15,
+    "train_loss": [
+      0.8131288629695176,
+      0.6727801553162512,
+      0.6216380064976311,
+      0.6042196689875539,
+      0.5622825197201278,
+      0.5401591905750087,
+      0.5070023814564035,
+      0.4811135872191443,
+      0.45502970793539443,
+      0.43761592342135286,
+      0.4276519908323321,
+      0.41364528761082087,
+      0.39535654536773795,
+      0.38400717272518153,
+      0.37521129419850047
+    ]
+  },
+  "test": {
+    "mlp": {
+      "accuracy": 0.4389269406392694,
+      "macro_f1": 0.33037674473249606,
+      "balanced_accuracy": 0.448742983224349,
+      "per_class": [
+        {
+          "class": "Good/Moderate",
+          "precision": 0.5,
+          "recall": 0.052132701421800945,
+          "f1": 0.0944206008583691,
+          "support": 211
+        },
+        {
+          "class": "Sensitive groups",
+          "precision": 0.45081967213114754,
+          "recall": 0.4444444444444444,
+          "f1": 0.4476093591047813,
+          "support": 495
+        },
+        {
+          "class": "Unhealthy",
+          "precision": 0.5944931163954944,
+          "recall": 0.490702479338843,
+          "f1": 0.5376344086021505,
+          "support": 968
+        },
+        {
+          "class": "Very unhealthy+",
+          "precision": 0.14221218961625282,
+          "recall": 0.8076923076923077,
+          "f1": 0.2418426103646833,
+          "support": 78
+        }
+      ],
+      "confusion": [
+        [
+          11,
+          133,
+          65,
+          2
+        ],
+        [
+          7,
+          220,
+          251,
+          17
+        ],
+        [
+          4,
+          128,
+          475,
+          361
+        ],
+        [
+          0,
+          7,
+          8,
+          63
+        ]
+      ]
+    },
+    "baseline": {
+      "accuracy": 0.5525114155251142,
+      "macro_f1": 0.17794117647058824,
+      "balanced_accuracy": 0.25,
+      "per_class": [
+        {
+          "class": "Good/Moderate",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 211
+        },
+        {
+          "class": "Sensitive groups",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 495
+        },
+        {
+          "class": "Unhealthy",
+          "precision": 0.5525114155251142,
+          "recall": 1.0,
+          "f1": 0.711764705882353,
+          "support": 968
+        },
+        {
+          "class": "Very unhealthy+",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 78
+        }
+      ],
+      "confusion": [
+        [
+          0,
+          0,
+          211,
+          0
+        ],
+        [
+          0,
+          0,
+          495,
+          0
+        ],
+        [
+          0,
+          0,
+          968,
+          0
+        ],
+        [
+          0,
+          0,
+          78,
+          0
+        ]
+      ]
+    },
+    "project2_best": {
+      "name": "Gradient boosting",
+      "test": {
+        "accuracy": 0.5787671232876712,
+        "balanced_accuracy": 0.3780122003517092,
+        "macro_f1": 0.3800185857012641,
+        "per_class": [
+          {
+            "class": "Good/Moderate",
+            "precision": 0.4897959183673469,
+            "recall": 0.11374407582938388,
+            "f1": 0.18461538461538463,
+            "support": 211
+          },
+          {
+            "class": "Sensitive groups",
+            "precision": 0.4431818181818182,
+            "recall": 0.5515151515151515,
+            "f1": 0.49144914491449143,
+            "support": 495
+          },
+          {
+            "class": "Unhealthy",
+            "precision": 0.6853823814133592,
+            "recall": 0.731404958677686,
+            "f1": 0.7076461769115442,
+            "support": 968
+          },
+          {
+            "class": "Very unhealthy+",
+            "precision": 0.16666666666666666,
+            "recall": 0.11538461538461539,
+            "f1": 0.13636363636363635,
+            "support": 78
+          }
+        ],
+        "confusion": [
+          [
+            24,
+            127,
+            60,
+            0
+          ],
+          [
+            18,
+            273,
+            202,
+            2
+          ],
+          [
+            7,
+            210,
+            708,
+            43
+          ],
+          [
+            0,
+            6,
+            63,
+            9
+          ]
+        ]
+      },
+      "cv_macro_f1": 0.4152617595943501,
+      "cv_std": 0.14398740933128382,
+      "test_period": "22 Aug 2026 to 02 Nov 2026"
+    }
+  },
+  "comparison": [
+    {
+      "model": "Baseline (most frequent class)",
+      "test_accuracy": 0.5525,
+      "test_macro_f1": 0.1779,
+      "test_balanced_accuracy": 0.25,
+      "source": "this script, same test set"
+    },
+    {
+      "model": "Project 2 best: Gradient boosting",
+      "test_accuracy": 0.5788,
+      "test_macro_f1": 0.38,
+      "test_balanced_accuracy": 0.378,
+      "source": "outputs/ml/metrics.json"
+    },
+    {
+      "model": "Project 3: PyTorch MLP",
+      "test_accuracy": 0.4389,
+      "test_macro_f1": 0.3304,
+      "test_balanced_accuracy": 0.4487,
+      "source": "this script"
+    }
+  ],
+  "mlflow": {
+    "experiment": "lahore-pm25-severity",
+    "final_run": "7bacde83d68e4841a6b55fa0b2de48d1",
+    "registered_model": "pm25-severity-mlp"
+  }
+}

@@ -38,7 +38,34 @@ class TorchData:
 
 def to_index(labels: pd.Series) -> np.ndarray:
     """Class names -> integers 0..3 (the order of ml_config.CLASS_NAMES)."""
-    return labels.map(CLASS_TO_INDEX).to_numpy(dtype=np.int64)
+    # copy=True: pandas 3 hands out read-only arrays, and PyTorch tensors need writable memory
+    return labels.map(CLASS_TO_INDEX).to_numpy(dtype=np.int64, copy=True)
+
+
+def frames():
+    """The Project 2 train and test DataFrames (time-ordered, 24 h gap between them)."""
+    _, train, test = data.get_data()
+    return train.reset_index(drop=True), test.reset_index(drop=True)
+
+
+def fit_transform(train_rows: pd.DataFrame):
+    """A NEW Project 2 preprocessor, fitted on these rows only. Returns (preprocessor, X, y)."""
+    pre = features.build_preprocessor()
+    X = pre.fit_transform(train_rows[mc.FEATURES]).astype(np.float32)
+    return pre, X, to_index(train_rows["severity"])
+
+
+def transform(pre, rows: pd.DataFrame):
+    """Apply an already-fitted preprocessor (no fitting). Returns (X, y)."""
+    return pre.transform(rows[mc.FEATURES]).astype(np.float32), to_index(rows["severity"])
+
+
+def make_loader(X: np.ndarray, y: np.ndarray, batch_size: int, shuffle: bool) -> DataLoader:
+    ds = TensorDataset(torch.from_numpy(X), torch.from_numpy(y))
+    if shuffle:                                          # seeded: same order on every run
+        return DataLoader(ds, batch_size=batch_size, shuffle=True,
+                          generator=torch.Generator().manual_seed(dc.SEED))
+    return DataLoader(ds, batch_size=1024, shuffle=False)
 
 
 def load() -> TorchData:
@@ -67,9 +94,5 @@ def load() -> TorchData:
 
 def loaders(d: TorchData, batch_size: int):
     """DataLoaders for the fit set (shuffled) and the validation set (kept in time order)."""
-    fit_ds = TensorDataset(torch.from_numpy(d.X_fit), torch.from_numpy(d.y_fit))
-    val_ds = TensorDataset(torch.from_numpy(d.X_val), torch.from_numpy(d.y_val))
-    g = torch.Generator().manual_seed(dc.SEED)          # same shuffling order on every run
-    fit_loader = DataLoader(fit_ds, batch_size=batch_size, shuffle=True, generator=g)
-    val_loader = DataLoader(val_ds, batch_size=1024, shuffle=False)
-    return fit_loader, val_loader
+    return (make_loader(d.X_fit, d.y_fit, batch_size, shuffle=True),
+            make_loader(d.X_val, d.y_val, batch_size, shuffle=False))

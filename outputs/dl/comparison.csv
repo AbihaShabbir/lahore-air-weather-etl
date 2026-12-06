@@ -1,0 +1,4 @@
+model,test_accuracy,test_macro_f1,test_balanced_accuracy,source
+Baseline (most frequent class),0.5525,0.1779,0.25,"this script, same test set"
+Project 2 best: Gradient boosting,0.5788,0.38,0.378,outputs/ml/metrics.json
+Project 3: PyTorch MLP,0.4389,0.3304,0.4487,this script

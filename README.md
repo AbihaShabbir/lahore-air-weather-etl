@@ -107,8 +107,16 @@ Design choices (be ready to explain these):
 - **Macro F1** is the main score (accuracy alone is misleading when classes are unbalanced). The model is chosen by cross-validation, never by the test score.
 - **Honest limits:** about one year of data (each season seen once), modeled air quality, no emission data. Importance is not causation.
 
-## Project 3: PyTorch + MLflow (`dl/`)
+## Project 3: PyTorch + Optuna + MLflow (`dl/`)
 
-Use the Project 3 venv: `D:\pfai-venv\Scripts\python.exe -m dl.run_one` trains a PyTorch MLP (same data, classes, features and split as Project 2; validation = newest 20% of the training part; the test set is not used yet).
-Every run is recorded by MLflow in `mlflow.db` (params, per-epoch metrics, learning curve, model); view them with `mlflow ui --backend-store-uri sqlite:///mlflow.db` and open http://127.0.0.1:5000.
-Optuna (hyperparameter search) is installed for the next step; `mlflow.db`, `mlruns/` and `mlartifacts/` are in `.gitignore`.
+Same data, classes, features and train/test split as Project 2. Use the Project 3 venv (`D:\pfai-venv\Scripts\python.exe`).
+
+```bash
+python run_dl.py                                   # Optuna tuning (time-series CV on training data) + final model + test score + MLflow registry
+python -m dl.predict --when "2026-10-15 07:00"     # predicts one hour with the registered model pm25-severity-mlp
+mlflow ui --backend-store-uri sqlite:///mlflow.db  # then open http://127.0.0.1:5000
+```
+
+- `dl/tune.py`: Optuna (TPE, MedianPruner) over layers, size, dropout, learning rate, weight decay and batch size, scored by 4-fold `TimeSeriesSplit` (24 h gap). Each trial is a child MLflow run under "optuna-study".
+- `dl/final.py`: retrains the best settings on all training data, scores the test set once, compares with the baseline and Project 2, and registers the model. Results: `outputs/dl/` (metrics.json, comparison.csv, charts).
+- `python -m dl.run_one` trains one MLP with default settings (Step 2). `mlflow.db`, `mlruns/` and `mlartifacts/` are local only (`.gitignore`).

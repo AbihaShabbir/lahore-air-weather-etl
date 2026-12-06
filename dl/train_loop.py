@@ -51,7 +51,9 @@ def evaluate(model, loader, loss_fn):
             preds.append(logits.argmax(dim=1).numpy())
             ys.append(y.numpy())
     y_true, y_pred = np.concatenate(ys), np.concatenate(preds)
-    f1 = f1_score(y_true, y_pred, average="macro", labels=list(range(4)), zero_division=0)
+    # Macro F1 over the classes that occur (same as scikit-learn's "f1_macro" used in Project 2),
+    # so a class missing from a short validation window does not count as F1 = 0.
+    f1 = f1_score(y_true, y_pred, average="macro", zero_division=0)
     return total / n, float(f1)
 
 
@@ -82,3 +84,17 @@ def fit(model, fit_loader, val_loader, y_fit, lr, weight_decay,
     model.load_state_dict(best_state)      # go back to the best epoch
     return {"history": history, "best_val_macro_f1": best_f1, "best_epoch": best_epoch,
             "epochs_run": len(history["train_loss"])}
+
+
+def fit_fixed(model, loader, y, lr, weight_decay, epochs: int, log_to_mlflow=True) -> list:
+    """Final training: a FIXED number of epochs on all training data (no validation set,
+    so no early stopping). The number of epochs comes from cross-validation."""
+    loss_fn = nn.CrossEntropyLoss(weight=class_weights(y))
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    losses = []
+    for epoch in range(1, epochs + 1):
+        loss = train_one_epoch(model, loader, loss_fn, optimizer)
+        losses.append(loss)
+        if log_to_mlflow:
+            mlflow.log_metric("train_loss", loss, step=epoch)
+    return losses
