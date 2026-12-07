@@ -1,13 +1,13 @@
 # EDA findings (auto-generated from the database)
 
-- Period: 01 Dec 2025 to 30 Nov 2026, 8,760 hourly records.
-- PM2.5: mean 75.0, median 58.9, max 353.9 µg/m³ (on 16 Jan 2026, 08:00).
+- Period: 02 Dec 2025 to 01 Dec 2026, 8,760 hourly records.
+- PM2.5: mean 75.3, median 59.0, max 353.9 µg/m³ (on 16 Jan 2026, 08:00).
 - 365 of 365 measured days (100%) had a daily mean PM2.5 above the WHO guideline of 15 µg/m³; 330 days exceeded the PM10 guideline of 45.
-- Worst month: 2026-01 (mean 151.5). Cleanest month: 2026-04 (mean 27.7).
-- Daily pattern: highest average at 23:00 (93.2), lowest at 15:00 (45.0).
-- Winter (Nov-Feb) mean PM2.5 119.0 vs 53.5 in the other months.
-- Correlation of PM2.5 with weather: Temperature -0.61, Humidity +0.53, Wind speed -0.37, Pressure +0.45, Rain -0.06. Strongest: Temperature.
+- Worst month: 2026-12 (mean 215.6). Cleanest month: 2026-04 (mean 27.7).
+- Daily pattern: highest average at 23:00 (93.5), lowest at 15:00 (45.2).
+- Winter (Nov-Feb) mean PM2.5 120.0 vs 53.5 in the other months.
+- Correlation of PM2.5 with weather: Temperature -0.61, Humidity +0.53, Wind speed -0.38, Pressure +0.45, Rain -0.06. Strongest: Temperature.
 - Strongest weather correlation per pollutant: PM2.5: Temperature (-0.61); PM10: Humidity (+0.28); NO2: Temperature (-0.47); O3: Temperature (+0.57); CO: Temperature (-0.57); SO2: Pressure (+0.49).
-- Mean PM2.5 in hours with rain: 52.3 vs 76.9 in dry hours.
+- Mean PM2.5 in hours with rain: 52.3 vs 77.3 in dry hours.
 
 Note: correlation shows association, not proof that one thing causes another.
